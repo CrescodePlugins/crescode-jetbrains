@@ -1,47 +1,47 @@
 # Crescode for JetBrains
 
-[English](README.en.md)
+[日本語](README.ja.md)
 
-[Crescode](https://github.com/H0td0gd0g/crescode) の設計図を、コードの横に表示するプラグインです。
-CLion、PyCharm、IntelliJ IDEAなど、JetBrainsのIDE（2026.2以降）で共通に使えます。確認したのはCLion 2026.2とPyCharm 2026.3です。
+Shows your [Crescode](https://github.com/H0td0gd0g/crescode) design beside the code.
+One plugin for CLion, PyCharm, IntelliJ IDEA, and the other JetBrains IDEs, 2026.2 or later. Checked with CLion 2026.2 and PyCharm 2026.3.
 
-- ファイルと関数を、状態と完了率つきで一覧にする
-- 関数をダブルクリックするかEnterを押すと、コードの定義に移動する
-- 右クリックで状態を変えると、Crescodeに保存される。ブラウザでの変更も数秒で反映される
-- 設計図にあってコードにない関数に「コードになし」と表示する。「完了」なのにないものは警告の印になる
+- Lists files and functions with their status and progress
+- Double-click a function, or press Enter, to go to its definition
+- Right-click to change a status. It is saved to Crescode, and changes in the browser appear within seconds
+- Marks functions that are in the design but not in the code, with a warning if they are "Done"
 
-## 使う
+## Use
 
-1. Crescodeを起動する（新しい版が必要）
-2. IDEの「設定 > プラグイン」で、歯車から「ディスクからプラグインをインストール」を選び、`crescode-jetbrains-0.1.0.zip` を指定する
-3. コードのプロジェクトを開き、右端の月のアイコンを押す
-4. Crescodeのパスワードでログインし、プロジェクトを選ぶ
+1. Start Crescode (a recent version)
+2. In the IDE, open Settings > Plugins, choose "Install Plugin from Disk" from the gear menu, and select `crescode-jetbrains-0.1.1.zip`
+3. Open your code and click the moon icon on the right edge
+4. Log in with your Crescode password and choose a project
 
-選んだプロジェクトは、コードのプロジェクトごとに記憶します。ポートを変えた場合は、「設定 > ツール > Crescode」のアドレスを直します。
+The choice is remembered for each code project. If you changed the port, set the address in Settings > Tools > Crescode.
 
-## 関数の探し方
+## How functions are found
 
-設計図のファイル名（`api/auth.py`）と関数名（`login`、`User.save`、`User::save`）を手がかりに、コードの文字を調べます。
-対応する言語は、Python、C、C++、JavaScript、TypeScript、Java、C#、Go、Rust、Kotlin、Swift、Ruby、PHP、Lua、Dart、シェルです。
-ほかの言語では、名前が最初に出てくる行に移動します。
+The plugin reads the text of the code, using the file name (`api/auth.py`) and function name (`login`, `User.save`, `User::save`) in the design.
+It knows Python, C, C++, JavaScript, TypeScript, Java, C#, Go, Rust, Kotlin, Swift, Ruby, PHP, Lua, Dart, and shell.
+In other languages it goes to the first line that has the name.
 
-マクロで作られる関数や、特殊な書き方の関数は見つからないことがあります。
+Functions made by macros or written in unusual ways may not be found.
 
-## 通信
+## Network
 
-このPCのCrescode（`localhost` か `127.0.0.1`）とだけ通信します。コードの内容はどこにも送りません。
-パスワードは保存せず、接続用のキーだけをIDEのパスワード保管機能に入れます。
+The plugin talks only to Crescode on this computer (`localhost` or `127.0.0.1`). Your code is not sent anywhere.
+The password is not stored. Only an access token is kept, in the IDE's password storage.
 
-## 開発
+## Develop
 
-JDK 25が必要です。`-PidePath` を省くと、IntelliJ IDEAをダウンロードして使います。
+Needs JDK 25. Without `-PidePath`, IntelliJ IDEA is downloaded and used.
 
 ```sh
-./gradlew buildPlugin -PidePath=/opt/clion   # ZIPを build/distributions に作る
-./test.sh -PidePath=/opt/clion               # 本物のCrescodeと組み合わせたテスト（Dockerが必要）
-./gradlew verifyPlugin -PidePath=/opt/clion -PcheckIdes=/opt/clion,/opt/pycharm   # IDEとの互換性
+./gradlew buildPlugin -PidePath=/opt/clion   # makes the ZIP in build/distributions
+./test.sh -PidePath=/opt/clion               # tests against a real Crescode (needs Docker)
+./gradlew verifyPlugin -PidePath=/opt/clion -PcheckIdes=/opt/clion,/opt/pycharm   # IDE compatibility
 ```
 
-## ライセンス
+## License
 
 [Apache License 2.0](LICENSE)

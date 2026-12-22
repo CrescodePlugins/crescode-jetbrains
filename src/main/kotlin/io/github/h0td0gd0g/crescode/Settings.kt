@@ -25,7 +25,7 @@ object CrescodeBundle : DynamicBundle(CrescodeBundle::class.java, BUNDLE)
 
 fun message(@PropertyKey(resourceBundle = BUNDLE) key: String, vararg params: Any): String = CrescodeBundle.getMessage(key, *params)
 
-const val DEFAULT_ADDRESS = "http://127.0.0.1:8080"
+const val DEFAULT_ADDRESS = "http://127.0.0.1:8888"
 
 @Service
 @State(name = "Crescode", storages = [Storage("crescode.xml", roamingType = RoamingType.DISABLED)])
