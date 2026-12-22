@@ -1,7 +1,7 @@
 <idea-plugin>
   <id>io.github.h0td0gd0g.crescode</id>
   <name>Crescode</name>
-  <vendor url="https://github.com/H0td0gd0g/crescode-jetbrains">H0td0gd0g</vendor>
+  <vendor url="https://github.com/CrescodePlugins/crescode-jetbrains">H0td0gd0g</vendor>
   <description><![CDATA[
     <p>Shows your Crescode design beside the code: jump to functions, change their status, and find what is not written yet.</p>
     <p>Crescodeの設計図をコードの横に表示します。関数への移動、状態の変更、まだ書いていない関数の確認ができます。</p>
