@@ -13,9 +13,9 @@ CLion、PyCharm、IntelliJ IDEAなど、JetBrainsのIDE（2026.2以降）で共�
 ## 使う
 
 1. Crescodeを起動する（新しい版が必要）
-2. IDEの「設定 > プラグイン」で、歯車から「ディスクからプラグインをインストール」を選び、`crescode-jetbrains-0.1.1.zip` を指定する
+2. IDEの「設定 > プラグイン」で、歯車から「ディスクからプラグインをインストール」を選び、[`crescode-jetbrains-0.1.1.zip`](https://github.com/H0td0gd0g/crescode-jetbrains/releases/latest) を指定する
 3. コードのプロジェクトを開き、右端の月のアイコンを押す
-4. Crescodeのパスワードでログインし、プロジェクトを選ぶ
+4. プロジェクトを選ぶ（Crescodeでパスワードを使っている場合は、先にログインする）
 
 選んだプロジェクトは、コードのプロジェクトごとに記憶します。ポートを変えた場合は、「設定 > ツール > Crescode」のアドレスを直します。
 

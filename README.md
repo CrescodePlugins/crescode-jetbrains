@@ -13,9 +13,9 @@ One plugin for CLion, PyCharm, IntelliJ IDEA, and the other JetBrains IDEs, 2026
 ## Use
 
 1. Start Crescode (a recent version)
-2. In the IDE, open Settings > Plugins, choose "Install Plugin from Disk" from the gear menu, and select `crescode-jetbrains-0.1.1.zip`
+2. In the IDE, open Settings > Plugins, choose "Install Plugin from Disk" from the gear menu, and select [`crescode-jetbrains-0.1.1.zip`](https://github.com/H0td0gd0g/crescode-jetbrains/releases/latest)
 3. Open your code and click the moon icon on the right edge
-4. Log in with your Crescode password and choose a project
+4. Choose the project. If you use a password in Crescode, log in first
 
 The choice is remembered for each code project. If you changed the port, set the address in Settings > Tools > Crescode.
 
